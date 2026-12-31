@@ -13,6 +13,7 @@ import type { ConfigProvider } from '@adonisjs/core/types'
 
 import type { GoogleDriver } from './drivers/google.ts'
 import type { GithubDriver } from './drivers/github.ts'
+import type { AnyOAuthDriver } from './drivers/anyoauth.ts'
 import type { SpotifyDriver } from './drivers/spotify.ts'
 import type { TwitterDriver } from './drivers/twitter.ts'
 import type { TwitterXDriver } from './drivers/twitter_x.ts'
@@ -23,6 +24,7 @@ import type { LinkedInOpenidConnectDriver } from './drivers/linked_in_openid_con
 import type {
   GoogleDriverConfig,
   GithubDriverConfig,
+  AnyOAuthDriverConfig,
   SpotifyDriverConfig,
   DiscordDriverConfig,
   TwitterDriverConfig,
@@ -125,6 +127,7 @@ export function defineConfig<
  * ```
  */
 export const services: {
+  anyoauth: (config: AnyOAuthDriverConfig) => ConfigProvider<(ctx: HttpContext) => AnyOAuthDriver>
   discord: (config: DiscordDriverConfig) => ConfigProvider<(ctx: HttpContext) => DiscordDriver>
   facebook: (config: FacebookDriverConfig) => ConfigProvider<(ctx: HttpContext) => FacebookDriver>
   github: (config: GithubDriverConfig) => ConfigProvider<(ctx: HttpContext) => GithubDriver>
@@ -137,6 +140,18 @@ export const services: {
   twitter: (config: TwitterDriverConfig) => ConfigProvider<(ctx: HttpContext) => TwitterDriver>
   twitterX: (config: TwitterXDriverConfig) => ConfigProvider<(ctx: HttpContext) => TwitterXDriver>
 } = {
+  /**
+   * Create a config provider for the AnyOAuth OAuth2 driver.
+   *
+   * @param config - AnyOAuth driver configuration.
+   * @returns A lazily resolved config provider for the AnyOAuth driver.
+   */
+  anyoauth(config) {
+    return configProvider.create(async () => {
+      const { AnyOAuthDriver } = await import('./drivers/anyoauth.js')
+      return (ctx) => new AnyOAuthDriver(ctx, config)
+    })
+  },
   /**
    * Create a config provider for the Discord OAuth2 driver.
    *
