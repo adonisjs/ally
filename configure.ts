@@ -34,6 +34,7 @@ const AVAILABLE_PROVIDERS: {
   { name: 'spotify', configKey: 'spotify', message: 'Spotify', envPrefix: 'SPOTIFY' },
   { name: 'twitter', configKey: 'twitter', message: 'Twitter', envPrefix: 'TWITTER' },
   { name: 'twitterX', configKey: 'x', message: 'Twitter X (OAuth2)', envPrefix: 'TWITTER_X' },
+  { name: 'anyoauth', configKey: 'anyoauth', message: 'AnyOAuth', envPrefix: 'ANYOAUTH' },
 ]
 
 /**

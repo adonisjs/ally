@@ -25,6 +25,7 @@ async function run() {
       rcFileContents: {
         providers: [() => import('../providers/ally_provider.js')],
         preloads: [
+          () => import('./anyoauth.js'),
           () => import('./discord.js'),
           () => import('./github.js'),
           () => import('./twitter.js'),

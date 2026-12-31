@@ -792,6 +792,45 @@ export type SpotifyDriverConfig = Oauth2ClientConfig & {
   scopes?: LiteralStringUnion<SpotifyScopes>[]
   showDialog?: boolean
 }
+
+/**
+ * ----------------------------------------
+ * AnyOAuth driver
+ * ----------------------------------------
+ */
+
+/**
+ * Upstream providers supported by AnyOAuth.
+ */
+export type AnyOAuthProvider = 'google' | 'github' | 'email'
+
+/**
+ * Scopes accepted by AnyOAuth.
+ * https://anyoauth.com/docs/
+ */
+export type AnyOAuthScopes = 'profile' | 'openid' | 'email' | 'offline_access'
+
+/**
+ * Shape of the AnyOAuth access token
+ */
+export type AnyOAuthToken = Oauth2AccessToken & {
+  scope: string
+}
+
+/**
+ * Extra options available for AnyOAuth
+ */
+export type AnyOAuthDriverConfig = Oauth2ClientConfig & {
+  disallowLocalSignup?: boolean
+  userInfoUrl?: string
+  scopes?: LiteralStringUnion<AnyOAuthScopes>[]
+
+  /**
+   * Upstream provider used by AnyOAuth. Defaults to "google".
+   */
+  provider?: AnyOAuthProvider
+}
+
 /**
  * END OF DRIVERS
  */

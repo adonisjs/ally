@@ -15,6 +15,7 @@ import { HttpContextFactory } from '@adonisjs/core/factories/http'
 import { AllyManager } from '../src/ally_manager.ts'
 import { GoogleDriver } from '../src/drivers/google.ts'
 import { GithubDriver } from '../src/drivers/github.ts'
+import { AnyOAuthDriver } from '../src/drivers/anyoauth.ts'
 import { services, defineConfig } from '../src/define_config.ts'
 import { DiscordDriver } from '../src/drivers/discord.ts'
 import { FacebookDriver } from '../src/drivers/facebook.ts'
@@ -51,6 +52,28 @@ test.group('Define config', () => {
 })
 
 test.group('Config services', () => {
+  test('configure anyoauth driver', async ({ assert, expectTypeOf }) => {
+    const managerConfig = await defineConfig({
+      anyoauth: services.anyoauth({
+        clientId: '',
+        clientSecret: '',
+        callbackUrl: '',
+        provider: 'github',
+        scopes: ['profile'],
+      }),
+    }).resolver(app)
+
+    const ctx = new HttpContextFactory().create()
+    const ally = new AllyManager(managerConfig, ctx)
+
+    assert.instanceOf(ally.use('anyoauth'), AnyOAuthDriver)
+    assert.strictEqual(ally.use('anyoauth'), ally.use('anyoauth'))
+    expectTypeOf(ally.use).parameters.toEqualTypeOf<
+      [provider: 'anyoauth', options?: { intent?: 'signup' | 'login' | 'link' }]
+    >()
+    expectTypeOf(ally.use('anyoauth')).toMatchTypeOf<AnyOAuthDriver>()
+  })
+
   test('configure github driver', async ({ assert, expectTypeOf }) => {
     const managerConfig = await defineConfig({
       github: services.github({

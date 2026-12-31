@@ -1,6 +1,12 @@
 import { defineConfig, services } from '../../index.ts'
 
 const allyConfig = defineConfig({
+  anyoauth: services.anyoauth({
+    clientId: process.env.ANYOAUTH_CLIENT_ID!,
+    clientSecret: process.env.ANYOAUTH_CLIENT_SECRET!,
+    callbackUrl: `http://localhost:${process.env.PORT}/anyoauth/callback`,
+    provider: 'google',
+  }),
   discord: services.discord({
     clientId: process.env.DISCORD_CLIENT_ID!,
     clientSecret: process.env.DISCORD_CLIENT_SECRET!,

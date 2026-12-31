@@ -160,3 +160,50 @@ export const E_LOCAL_SIGNUP_DISALLOWED = class extends HttpResponseException {
     super(`Cannot signup using "${args[0]}". Local signup is disabled for this provider`, options)
   }
 }
+
+/**
+ * Error thrown when the AnyOAuth driver is configured with an
+ * unsupported upstream provider.
+ *
+ * @example
+ * ```ts
+ * throw new errors.E_ANYOAUTH_INVALID_PROVIDER(['gitlab'])
+ * ```
+ */
+export const E_ANYOAUTH_INVALID_PROVIDER = class extends HttpResponseException {
+  static status: number = 500
+  static code: string = 'E_ANYOAUTH_INVALID_PROVIDER'
+  /**
+   * Translation identifier. Can be customized
+   */
+  identifier: string = 'errors.E_ANYOAUTH_INVALID_PROVIDER'
+
+  constructor(args: [string], options?: ErrorOptions) {
+    super(
+      `Unsupported AnyOAuth provider "${args[0]}". Expected one of "google", "github" or "email"`,
+      options
+    )
+  }
+}
+
+/**
+ * Error thrown when the AnyOAuth profile response is missing a
+ * required field, such as the stable "subject" identifier.
+ *
+ * @example
+ * ```ts
+ * throw new errors.E_ANYOAUTH_INVALID_PROFILE(['subject'])
+ * ```
+ */
+export const E_ANYOAUTH_INVALID_PROFILE = class extends HttpResponseException {
+  static status: number = 502
+  static code: string = 'E_ANYOAUTH_INVALID_PROFILE'
+  /**
+   * Translation identifier. Can be customized
+   */
+  identifier: string = 'errors.E_ANYOAUTH_INVALID_PROFILE'
+
+  constructor(args: [string], options?: ErrorOptions) {
+    super(`Invalid AnyOAuth profile response: missing "${args[0]}"`, options)
+  }
+}
